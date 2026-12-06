@@ -1,9 +1,10 @@
 
+import Image from "next/image";
+
 const quickLinks = [
   { label: "Home", href: "#home" },
   { label: "About the Awards", href: "#about" },
   { label: "Award Categories", href: "#categories" },
-  { label: "Selection Process", href: "#selection" },
   { label: "Submit Nomination", href: "#nomination" },
   { label: "Contact", href: "#contact" },
 ];
@@ -15,15 +16,22 @@ export default function Footer() {
 
         {/* Brand */}
         <div>
-          <a href="#home" className="inline-flex items-center gap-3">
-            <div className="flex h-12 w-12 items-center justify-center border border-[#c9a96e] font-serif text-2xl text-[#c9a96e]">
-              H
+          <a href="#home" className="inline-flex items-center gap-4">
+            <div className="relative h-[76px] w-[65px] shrink-0">
+              <Image
+                src="/impact-award-trophy.png"
+                alt="HMTV Impact Awards 2027 Trophy"
+                fill
+                sizes="65px"
+                className="object-contain"
+              />
             </div>
+
             <div>
-              <p className="font-serif text-2xl tracking-[2px] text-white">
+              <p className="font-[var(--font-heading)] text-2xl tracking-[1px] text-white">
                 HMTV
               </p>
-              <p className="text-[9px] tracking-[3px] text-[#c9a96e]">
+              <p className="mt-1 text-[9px] tracking-[3px] text-[#c9a96e]">
                 IMPACT AWARDS 2027
               </p>
             </div>
@@ -109,7 +117,8 @@ export default function Footer() {
           </p>
 
           <p className="text-xs text-white/35">
-            Association With <span className="text-[#c9a96e]">The Hans India</span>
+            In Association With{" "}
+            <span className="text-[#c9a96e]">The Hans India</span>
           </p>
         </div>
       </div>

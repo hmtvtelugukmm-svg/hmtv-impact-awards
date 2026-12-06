@@ -2,6 +2,13 @@
 "use client";
 
 import { useState } from "react";
+import {
+  ArrowUpRight,
+  Mail,
+  CalendarDays,
+  MapPin,
+  Award,
+} from "lucide-react";
 
 const categories = [
   "Business & Entrepreneurship",
@@ -16,31 +23,43 @@ const categories = [
   "Special Honours",
 ];
 
-export default function Nomination() {
-  const [form, setForm] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    address: "",
-    category: "",
-    about: "",
-  });
+const initialForm = {
+  name: "",
+  phone: "",
+  email: "",
+  address: "",
+  category: "",
+  about: "",
+};
 
+const inputClass =
+  "form-control w-full rounded-none border border-white/15 bg-[#0b0d10] px-4 py-4 text-sm text-white outline-none transition duration-300 placeholder:text-white/30 focus:border-[#d5b477] focus:ring-1 focus:ring-[#d5b477]/20";
+
+const labelClass =
+  "mb-2.5 block text-[11px] font-semibold uppercase tracking-[1.3px] text-white/65";
+
+export default function Nomination() {
+  const [form, setForm] = useState(initialForm);
   const [error, setError] = useState("");
 
   const handleChange = (e) => {
-    setForm({
-      ...form,
-      [e.target.name]: e.target.value,
-    });
-    setError("");
+    const { name, value } = e.target;
+
+    setForm((previous) => ({
+      ...previous,
+      [name]: value,
+    }));
+
+    if (error) setError("");
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
 
     if (form.about.trim().length < 500) {
-      setError("Please enter at least 500 characters in Brief About You.");
+      setError(
+        "Please enter at least 500 characters in Brief About You."
+      );
       return;
     }
 
@@ -67,64 +86,131 @@ I would like to submit my nomination for HMTV Impact Awards 2027.
   };
 
   return (
-    <section id="nomination" className="section section-gradient">
-      <div className="container">
-        <div className="grid items-start gap-16 lg:grid-cols-[0.8fr_1.2fr]">
+    <section
+      id="nomination"
+      className="relative overflow-hidden bg-[#090a0c] py-20 sm:py-24 lg:py-32"
+    >
+      {/* Background decoration */}
+      <div className="pointer-events-none absolute -left-40 top-20 h-96 w-96 rounded-full bg-[#d5b477]/[0.045] blur-[120px]" />
+      <div className="pointer-events-none absolute -right-40 bottom-0 h-96 w-96 rounded-full bg-[#d5b477]/[0.04] blur-[120px]" />
 
-          {/* Left Content */}
-          <div className="lg:sticky lg:top-32">
-            <span className="section-label">Your Moment of Recognition</span>
+      <div className="relative mx-auto w-full max-w-[1240px] px-5 sm:px-8 lg:px-12">
+        <div className="grid items-start gap-12 lg:grid-cols-[0.82fr_1.18fr] lg:gap-20">
 
-            <h2 className="section-title mt-6">
+          {/* LEFT CONTENT */}
+          <div className="lg:sticky lg:top-28">
+            <div className="mb-7 flex items-center gap-3">
+              <span className="h-px w-9 bg-[#d5b477]" />
+              <span className="text-[10px] font-bold uppercase tracking-[3px] text-[#d5b477]">
+                Your Moment of Recognition
+              </span>
+            </div>
+
+            <h2 className="font-[var(--font-heading)] text-[clamp(42px,5vw,64px)] font-normal leading-[1.08] tracking-[-1.5px] text-[#f5f2eb]">
               Let Your Story
               <br />
-              <span className="gold-text">Inspire Others.</span>
+              <span className="text-[#d5b477]">
+                Inspire Others.
+              </span>
             </h2>
 
-            <p className="section-description mt-6">
+            <p className="mt-7 max-w-[440px] text-[14px] leading-[2] text-white/55 sm:text-[15px]">
               Have you made a meaningful contribution to society,
               business, education, healthcare or your community?
               Share your achievements and take the first step
               towards recognition.
             </p>
 
-            <div className="mt-10 border-l border-[#c9a96e] pl-6">
-              <p className="font-serif text-2xl italic text-[#e2c995]">
+            {/* Quote */}
+            <div className="mt-10 border-l border-[#d5b477] py-2 pl-6">
+              <p className="font-[var(--font-heading)] text-xl italic leading-relaxed text-[#e2c995] sm:text-2xl">
                 Every achievement deserves to be celebrated.
               </p>
-              <p className="mt-3 text-xs tracking-[2px] text-white/40">
+
+              <p className="mt-4 text-[9px] font-semibold tracking-[2.5px] text-white/35">
                 HMTV IMPACT AWARDS 2027
               </p>
             </div>
 
-            <div className="mt-12">
-              <p className="text-[10px] font-bold uppercase tracking-[2px] text-[#c9a96e]">
-                Nomination Enquiries
-              </p>
-              <p className="mt-3 text-lg text-white">
-                Hmtvtelugukmm@gmail.com
-              </p>
+            {/* Event details */}
+            <div className="mt-12 space-y-6 border-t border-white/10 pt-8">
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#d5b477]/30 text-[#d5b477]">
+                  <Mail size={18} strokeWidth={1.5} />
+                </div>
+
+                <div>
+                  <p className="text-[9px] font-bold uppercase tracking-[2px] text-[#d5b477]">
+                    Nomination Enquiries
+                  </p>
+                  <a
+                    href="mailto:Hmtvtelugukmm@gmail.com"
+                    className="mt-2 block break-all text-sm text-white transition hover:text-[#d5b477]"
+                  >
+                    Hmtvtelugukmm@gmail.com
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#d5b477]/30 text-[#d5b477]">
+                  <CalendarDays size={18} strokeWidth={1.5} />
+                </div>
+
+                <div>
+                  <p className="text-[9px] font-bold uppercase tracking-[2px] text-[#d5b477]">
+                    Award Ceremony
+                  </p>
+                  <p className="mt-2 text-sm text-white">
+                    03 January 2027
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-4">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center border border-[#d5b477]/30 text-[#d5b477]">
+                  <MapPin size={18} strokeWidth={1.5} />
+                </div>
+
+                <div>
+                  <p className="text-[9px] font-bold uppercase tracking-[2px] text-[#d5b477]">
+                    Event Venue
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-white">
+                    Usha Hari Convention Hall, Khammam
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
 
-          {/* Registration Form */}
-          <div className="border border-[#c9a96e]/25 bg-[#111317] p-6 sm:p-10">
-            <div className="mb-9 border-b border-white/10 pb-7">
-              <p className="text-[10px] font-bold tracking-[3px] text-[#c9a96e]">
-                OFFICIAL REGISTRATION
-              </p>
-              <h3 className="mt-3 font-serif text-3xl text-white sm:text-4xl">
+          {/* RIGHT REGISTRATION FORM */}
+          <div className="relative border border-[#d5b477]/25 bg-[#111317] p-5 shadow-[0_20px_80px_rgba(0,0,0,0.25)] sm:p-8 lg:p-10">
+            {/* Form top accent */}
+            <div className="absolute left-0 top-0 h-[2px] w-24 bg-[#d5b477]" />
+
+            <div className="mb-8 border-b border-white/10 pb-7">
+              <div className="flex items-center gap-3">
+                <Award size={16} className="text-[#d5b477]" />
+                <p className="text-[9px] font-bold uppercase tracking-[3px] text-[#d5b477]">
+                  Official Registration
+                </p>
+              </div>
+
+              <h3 className="mt-4 font-[var(--font-heading)] text-3xl font-normal text-white sm:text-4xl">
                 Nomination Form
               </h3>
-              <p className="mt-3 text-sm text-white/45">
+
+              <p className="mt-3 text-sm leading-6 text-white/45">
                 Please provide accurate information about your achievements.
               </p>
             </div>
 
             <form onSubmit={handleSubmit} className="space-y-6">
 
+              {/* Full Name */}
               <div>
-                <label className="mb-2 block text-xs tracking-wide text-white/75">
+                <label className={labelClass}>
                   Full Name *
                 </label>
                 <input
@@ -133,14 +219,16 @@ I would like to submit my nomination for HMTV Impact Awards 2027.
                   value={form.name}
                   onChange={handleChange}
                   placeholder="Enter your full name"
-                  className="form-control"
+                  className={inputClass}
+                  autoComplete="name"
                   required
                 />
               </div>
 
+              {/* Phone and Email */}
               <div className="grid gap-6 sm:grid-cols-2">
                 <div>
-                  <label className="mb-2 block text-xs tracking-wide text-white/75">
+                  <label className={labelClass}>
                     Phone Number *
                   </label>
                   <input
@@ -151,13 +239,14 @@ I would like to submit my nomination for HMTV Impact Awards 2027.
                     placeholder="Enter phone number"
                     pattern="[0-9+\-\s]{10,15}"
                     title="Enter a valid phone number"
-                    className="form-control"
+                    autoComplete="tel"
+                    className={inputClass}
                     required
                   />
                 </div>
 
                 <div>
-                  <label className="mb-2 block text-xs tracking-wide text-white/75">
+                  <label className={labelClass}>
                     Email Address *
                   </label>
                   <input
@@ -166,14 +255,16 @@ I would like to submit my nomination for HMTV Impact Awards 2027.
                     value={form.email}
                     onChange={handleChange}
                     placeholder="Enter email address"
-                    className="form-control"
+                    autoComplete="email"
+                    className={inputClass}
                     required
                   />
                 </div>
               </div>
 
+              {/* Address */}
               <div>
-                <label className="mb-2 block text-xs tracking-wide text-white/75">
+                <label className={labelClass}>
                   Address *
                 </label>
                 <input
@@ -182,25 +273,29 @@ I would like to submit my nomination for HMTV Impact Awards 2027.
                   value={form.address}
                   onChange={handleChange}
                   placeholder="City, District, State"
-                  className="form-control"
+                  autoComplete="street-address"
+                  className={inputClass}
                   required
                 />
               </div>
 
+              {/* Category */}
               <div>
-                <label className="mb-2 block text-xs tracking-wide text-white/75">
+                <label className={labelClass}>
                   Select Award Category *
                 </label>
+
                 <select
                   name="category"
                   value={form.category}
                   onChange={handleChange}
-                  className="form-control"
+                  className={`${inputClass} cursor-pointer`}
                   required
                 >
                   <option value="" disabled>
                     Choose your award category
                   </option>
+
                   {categories.map((category) => (
                     <option
                       key={category}
@@ -213,12 +308,14 @@ I would like to submit my nomination for HMTV Impact Awards 2027.
                 </select>
               </div>
 
+              {/* About */}
               <div>
-                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-                  <label className="text-xs tracking-wide text-white/75">
+                <div className="mb-2.5 flex flex-wrap items-center justify-between gap-2">
+                  <label className={labelClass.replace("mb-2.5 ", "")}>
                     Brief About You *
                   </label>
-                  <span className="text-[10px] text-[#c9a96e]">
+
+                  <span className="text-[10px] font-medium text-[#d5b477]">
                     Minimum 500 characters
                   </span>
                 </div>
@@ -228,39 +325,52 @@ I would like to submit my nomination for HMTV Impact Awards 2027.
                   value={form.about}
                   onChange={handleChange}
                   placeholder="Describe your achievements, contributions, experience and impact..."
-                  className="form-control"
+                  className={`${inputClass} min-h-[180px] resize-y leading-7`}
                   minLength={500}
                   required
                 />
 
-                <div className="mt-2 flex justify-between text-[11px]">
-                  <span className="text-white/40">
+                <div className="mt-2 flex items-center justify-between gap-3 text-[10px]">
+                  <span className="text-white/35">
                     Please provide detailed information.
                   </span>
+
                   <span
                     className={
                       form.about.trim().length >= 500
-                        ? "text-green-400"
-                        : "text-[#c9a96e]"
+                        ? "font-semibold text-green-400"
+                        : "text-[#d5b477]"
                     }
                   >
-                    {form.about.trim().length}/500
+                    {form.about.trim().length} / 500
                   </span>
                 </div>
               </div>
 
+              {/* Error */}
               {error && (
-                <p className="border border-red-500/30 bg-red-500/10 p-3 text-sm text-red-300">
+                <p
+                  role="alert"
+                  className="border border-red-500/30 bg-red-500/10 p-4 text-sm leading-6 text-red-300"
+                >
                   {error}
                 </p>
               )}
 
-              <button type="submit" className="btn-gold w-full">
+              {/* Submit */}
+              <button
+                type="submit"
+                className="group flex min-h-[56px] w-full items-center justify-center gap-3 bg-[#d5b477] px-6 text-[11px] font-bold uppercase tracking-[1.5px] text-[#111] transition duration-300 hover:bg-[#efd39b]"
+              >
                 Submit Nomination via WhatsApp
-                <span aria-hidden="true">↗</span>
+
+                <ArrowUpRight
+                  size={17}
+                  className="transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1"
+                />
               </button>
 
-              <p className="text-center text-[11px] leading-6 text-white/35">
+              <p className="text-center text-[10px] leading-6 text-white/35">
                 By submitting, you agree to share the above details
                 with the HMTV Impact Awards team for nomination review.
               </p>

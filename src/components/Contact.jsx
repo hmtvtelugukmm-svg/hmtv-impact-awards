@@ -8,18 +8,24 @@ const contactDetails = [
   },
   {
     number: "02",
-    label: "WHATSAPP",
+    label: "WHATSAPP 01",
     value: "+91 97057 99239",
     href: "https://wa.me/919705799239",
   },
   {
     number: "03",
+    label: "WHATSAPP 02",
+    value: "+91 98789 97296",
+    href: "https://wa.me/919878997296",
+  },
+  {
+    number: "04",
     label: "EVENT DATE",
     value: "03 January 2027",
     href: null,
   },
   {
-    number: "04",
+    number: "05",
     label: "VENUE",
     value: "Usha Hari Convention Hall, Khammam",
     href: null,
@@ -30,8 +36,9 @@ export default function Contact() {
   return (
     <section id="contact" className="section bg-[#08090b]">
       <div className="container">
-        <div className="grid gap-14 lg:grid-cols-[0.85fr_1.15fr]">
+        <div className="grid items-center gap-14 lg:grid-cols-[1fr_0.9fr]">
 
+          {/* LEFT CONTENT */}
           <div>
             <span className="section-label">Connect With Us</span>
 
@@ -41,11 +48,21 @@ export default function Contact() {
               Something <span className="gold-text">Meaningful.</span>
             </h2>
 
-            <p className="section-description mt-6">
+            <p className="section-description mt-7">
               For nomination enquiries and event-related information,
               connect with the HMTV Impact Awards team.
               We look forward to hearing from you.
             </p>
+
+            <div className="mt-9">
+              <div className="gold-divider" />
+              <p className="mt-5 font-serif text-xl italic text-[#e2c995]">
+                Honouring Excellence. Inspiring Impact.
+              </p>
+              <p className="mt-3 text-[10px] tracking-[2px] text-white/40">
+                HMTV IMPACT AWARDS 2027
+              </p>
+            </div>
 
             <a
               href="mailto:Hmtvtelugukmm@gmail.com"
@@ -55,51 +72,69 @@ export default function Contact() {
             </a>
           </div>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            {contactDetails.map((item) => (
-              <div
-                key={item.number}
-                className="premium-card flex min-h-[175px] flex-col justify-between p-7"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="text-xs tracking-[2px] text-[#c9a96e]">
-                    {item.label}
-                  </span>
-                  <span className="font-serif text-xl text-[#c9a96e]/40">
+          {/* RIGHT CONTENT */}
+          <div>
+            <div className="mb-6 flex items-end justify-between border-b border-white/10 pb-5">
+              <div>
+                <p className="text-[10px] font-bold tracking-[3px] text-[#c9a96e]">
+                  GET IN TOUCH
+                </p>
+                <h3 className="mt-2 font-serif text-2xl text-white">
+                  Contact Information
+                </h3>
+              </div>
+
+              <span className="text-[10px] tracking-[2px] text-white/35">
+                HMTV / 2027
+              </span>
+            </div>
+
+            <div className="space-y-4">
+              {contactDetails.map((item) => (
+                <article
+                  key={item.number}
+                  className="premium-card flex items-center gap-5 p-5 sm:gap-7 sm:p-6"
+                >
+                  <span className="shrink-0 font-serif text-3xl text-[#c9a96e]/60">
                     {item.number}
                   </span>
-                </div>
 
-                {item.href ? (
-                  <a
-                    href={item.href}
-                    target={item.href.startsWith("https") ? "_blank" : undefined}
-                    rel={
-                      item.href.startsWith("https")
-                        ? "noopener noreferrer"
-                        : undefined
-                    }
-                    className="mt-6 break-words text-base leading-7 text-white transition hover:text-[#d8bb83]"
-                  >
-                    {item.value} ↗
-                  </a>
-                ) : (
-                  <p className="mt-6 text-base leading-7 text-white">
-                    {item.value}
-                  </p>
-                )}
-              </div>
-            ))}
+                  <div className="min-w-0 flex-1">
+                    <p className="text-[10px] font-bold tracking-[2px] text-[#c9a96e]">
+                      {item.label}
+                    </p>
+
+                    {item.href ? (
+                      <a
+                        href={item.href}
+                        target={
+                          item.href.startsWith("https")
+                            ? "_blank"
+                            : undefined
+                        }
+                        rel={
+                          item.href.startsWith("https")
+                            ? "noopener noreferrer"
+                            : undefined
+                        }
+                        className="mt-2 block break-words text-sm leading-6 text-white transition hover:text-[#d8bb83] sm:text-base"
+                      >
+                        {item.value} ↗
+                      </a>
+                    ) : (
+                      <p className="mt-2 break-words text-sm leading-6 text-white sm:text-base">
+                        {item.value}
+                      </p>
+                    )}
+                  </div>
+                </article>
+              ))}
+            </div>
+
+            <p className="mt-5 text-right text-[9px] tracking-[3px] text-white/30">
+              EXCELLENCE · LEADERSHIP · IMPACT
+            </p>
           </div>
-        </div>
-
-        <div className="mt-20 border-t border-white/10 pt-10 text-center">
-          <p className="font-serif text-2xl italic text-[#e2c995] sm:text-3xl">
-            Honouring Excellence. Inspiring Impact.
-          </p>
-          <p className="mt-4 text-[10px] tracking-[3px] text-white/40">
-            HMTV IMPACT AWARDS 2027
-          </p>
         </div>
       </div>
     </section>
