@@ -17,10 +17,41 @@ const bodyFont = DM_Sans({
   display: "swap",
 });
 
+const siteUrl = "https://hmtvimpactawardskhammam.com";
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
+
   title: "HMTV Impact Awards 2027",
+
   description:
     "Honouring Excellence | Inspiring Impact",
+
+  openGraph: {
+    title: "HMTV Impact Awards 2027",
+    description:
+      "Honouring Excellence | Inspiring Impact",
+    url: siteUrl,
+    siteName: "HMTV Impact Awards 2027",
+    images: [
+      {
+        url: "/impact-award-trophy.png",
+        width: 1200,
+        height: 630,
+        alt: "HMTV Impact Awards 2027 Trophy",
+      },
+    ],
+    locale: "en_IN",
+    type: "website",
+  },
+
+  twitter: {
+    card: "summary_large_image",
+    title: "HMTV Impact Awards 2027",
+    description:
+      "Honouring Excellence | Inspiring Impact",
+    images: ["/impact-award-trophy.png"],
+  },
 };
 
 export default function RootLayout({ children }) {
